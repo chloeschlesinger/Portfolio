@@ -110,6 +110,63 @@
     rise.forEach(function (el) { el.classList.add("in"); });
   }
 
+
+  /* ---------- landing: the eye follows you ---------- */
+  var iris = document.querySelector(".d-eye .iris");
+  if (iris && !reduce) {
+    window.addEventListener("pointermove", function (e) {
+      var r = iris.ownerSVGElement.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height * 0.52;
+      var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1;
+      var k = Math.min(1, d / 300);
+      iris.style.transform = "translate(" + (dx / d * 22 * k).toFixed(1) + "px," + (dy / d * 12 * k).toFixed(1) + "px)";
+    }, { passive: true });
+  }
+
+  /* ---------- landing: draw on the page; strokes fade away ---------- */
+  var cv = document.querySelector(".sketch");
+  if (cv) {
+    var ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
+    var cols = ["#D2561F", "#9BA544", "#EA94A8", "#3A281F", "#E4824F"], ci = 0;
+    var strokes = [], cur = null, raf = 0;
+    var size = function () { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+    size(); window.addEventListener("resize", size);
+    var coarse = window.matchMedia("(pointer: coarse)").matches;
+    var hint = document.querySelector(".hint");
+    if (hint && coarse) hint.textContent = "Go ahead, art direct this page. Draw on it with your finger.";
+    function fits() { return document.documentElement.scrollHeight <= innerHeight + 2; }
+    if (coarse && fits()) document.querySelector(".cover").style.touchAction = "none";
+    var skip = function (t) { return t.closest && t.closest("a,button,nav,.role"); };
+    window.addEventListener("pointerdown", function (e) {
+      if (skip(e.target) || (e.pointerType === "touch" && !fits())) return;
+      cur = { c: cols[ci++ % cols.length], p: [[e.clientX, e.clientY]], t: 0 };
+      strokes.push(cur); loop();
+    });
+    window.addEventListener("pointermove", function (e) { if (cur) { cur.p.push([e.clientX, e.clientY]); loop(); } }, { passive: true });
+    var end = function () { if (cur) { cur.t = performance.now(); cur = null; } };
+    window.addEventListener("pointerup", end); window.addEventListener("pointercancel", end);
+    function loop() { if (!raf) raf = requestAnimationFrame(paint); }
+    function paint() {
+      raf = 0;
+      var now = performance.now();
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 7 * dpr;
+      strokes = strokes.filter(function (s) { return !s.t || now - s.t < 3200; });
+      strokes.forEach(function (s) {
+        var a = s.t ? Math.max(0, 1 - Math.max(0, now - s.t - 1600) / 1600) : 1;
+        ctx.globalAlpha = a; ctx.strokeStyle = s.c; ctx.beginPath();
+        var p = s.p; ctx.moveTo(p[0][0] * dpr, p[0][1] * dpr);
+        for (var i = 1; i < p.length - 1; i++) {
+          var mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2;
+          ctx.quadraticCurveTo(p[i][0] * dpr, p[i][1] * dpr, mx * dpr, my * dpr);
+        }
+        if (p.length > 1) ctx.lineTo(p[p.length - 1][0] * dpr, p[p.length - 1][1] * dpr); else ctx.lineTo(p[0][0] * dpr + 0.1, p[0][1] * dpr);
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+      if (strokes.length) loop();
+    }
+  }
   /* ---------- start ---------- */
   function start() {
     fitAll();

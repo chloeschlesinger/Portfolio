@@ -64,6 +64,7 @@ function slot(L, { image, alt, name, shape, note, eager }) {
 
 function nav(L, current) {
   const items = [
+    { href: L.page("work"), text: "Work", key: "work" },
     ...campaigns.map((c) => ({ href: L.page(c.slug), text: label(c), key: c.slug })),
     { href: L.page("about"), text: "About me", key: "about" },
     { href: L.page("about") + "#contact", text: "Contact", key: "contact" },
@@ -113,7 +114,7 @@ function footer(L) {
 </footer>`;
 }
 
-function shell({ title, description, depth, body, page }) {
+function shell({ title, description, depth, body, page, extraCss = "" }) {
   return `<!DOCTYPE html>
 <html lang="en" class="no-js">
 <head>
@@ -124,7 +125,7 @@ function shell({ title, description, depth, body, page }) {
 <meta name="theme-color" content="#F1E6CB">
 <link rel="preload" href="${linker(depth).file("fonts/tiktok-sans-latin-wdth-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"TikTok Sans";font-style:normal;font-display:swap;font-weight:300 900;font-stretch:75% 150%;src:url("${linker(depth).file("fonts/tiktok-sans-latin-wdth-normal.woff2")}") format("woff2-variations")}
-${rd("src/css/site.css")}</style>
+${rd("src/css/site.css")}${extraCss}</style>
 </head>
 <body class="page-${page}">
 <a class="skip" href="#main">Skip to content</a>
@@ -136,8 +137,8 @@ ${body}
 }
 
 // ---------- HOME ----------
-function homePage() {
-  const L = linker(0);
+function workPage() {
+  const L = linker(1);
   // the hero reel: the first tall poster(s) of each campaign, taking turns
   const pools = campaigns.map((c) =>
     (c.posters || [])
@@ -169,22 +170,21 @@ function homePage() {
 
   const bioFirst = (about.bio || "").split(/(?<=[.!?])\s+/).slice(0, 1).join(" ");
 
-  const body = `${nav(L, "home")}
+  const body = `${nav(L, "work")}
 <main id="main">
   <section class="hero" aria-labelledby="name" data-reel>
     <div class="hero-stage">
       <div class="hero-side hero-left">
-        <p class="hero-sub">${esc(home.role)}. ${esc((home.patch_text || "").replace(/\s*\n\s*/g, " ").replace(/^./, (m) => m.toUpperCase()))}, ${esc(home.felt_label || "CU Boulder")}.</p>
-        <a class="btn" href="#work">See the work</a>
+        <p class="hero-sub">${["No", "One", "Two", "Three", "Four", "Five", "Six"][campaigns.length] || campaigns.length} campaign${campaigns.length === 1 ? "" : "s"} so far: ${campaigns.map((c) => esc(label(c))).join(" and ")}. Scroll and they take turns.</p>
+        <a class="btn" href="#work">Jump to the list</a>
       </div>
       <div class="frames">
       ${frames || `<div class="frame is-on">${slot(L, { name: "Hero poster", shape: "tall" })}</div>`}
       </div>
       <div class="hero-side hero-right">
-        <p class="status" aria-live="off"><span class="status-time" data-clock>Boulder, Colorado</span><span class="status-what" data-status>Chloe is probably working on something.</span></p>
         <p class="now-showing"><span class="k">Now showing</span> <span data-now>${reel[0] ? esc(label(reel[0].c)) : ""}</span></p>
       </div>
-      <h1 id="name" class="monument fit" data-fit="1"><span class="l1">${esc(home.first_name)}</span><span class="l2">${esc(home.last_name)}</span></h1>
+      <h1 id="name" class="monument fit" data-fit="1"><span class="l1">Selected work</span></h1>
     </div>
   </section>
 
@@ -207,11 +207,116 @@ function homePage() {
 </main>
 ${footer(L)}`;
   return shell({
+    title: `Work | ${fullName}`,
+    description: `Selected work by ${fullName}, ${home.role}.`,
+    body,
+    page: "work",
+    depth: 1,
+  });
+}
+
+// ---------- LANDING (the cover: no work on it) ----------
+function spiral() {
+  let d = "";
+  for (let a = 0; a <= Math.PI * 6.5; a += 0.3) {
+    const r = 3 + a * 2.6 + Math.sin(a * 3) * 0.6;
+    d += (d ? " L" : "M") + (50 + r * Math.cos(a)).toFixed(1) + " " + (50 + r * Math.sin(a)).toFixed(1);
+  }
+  return d;
+}
+const letters = (word, start) =>
+  [...word].map((ch, i) => `<span class="ltr" style="--i:${start + i}">${esc(ch)}</span>`).join("");
+
+function landingPage() {
+  const L = linker(0);
+  const first = esc(home.first_name), last = esc(home.last_name);
+  const body = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="hand" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<canvas class="sketch" aria-hidden="true"></canvas>
+
+<header class="cover-top">
+  <p class="status" aria-live="off"><span class="status-time" data-clock>Boulder, Colorado.</span> <span class="status-what" data-status>Chloe is probably working on something.</span></p>
+  <nav aria-label="Main">
+    <a href="${L.page("work")}">Work</a>
+    <a href="${L.page("about")}">About me</a>
+    <a href="${L.page("about")}#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" class="cover">
+  <h1 class="cover-name fit" data-fit="1" aria-label="${first} ${last}"><span class="l1" aria-hidden="true">${letters(home.first_name, 0)}</span><span class="l2" aria-hidden="true">${letters(home.last_name, home.first_name.length)}</span></h1>
+
+  <div class="role">
+    <p class="role-text">${esc(home.role)}</p>
+    <svg class="doodle d-ring" viewBox="0 0 400 130" aria-hidden="true"><path class="draw" pathLength="1" d="M18 62 C12 22 170 8 280 16 C372 24 396 70 344 98 C268 132 70 128 26 96 C2 78 30 34 130 22 C190 15 250 14 300 22"/></svg>
+    <svg class="doodle d-pencil" viewBox="0 0 200 60" aria-hidden="true">
+      <g class="pencil">
+        <path d="M8 20 L22 20 L22 40 L8 40 Z" class="f-pink"/>
+        <path d="M22 20 L40 20 L40 40 L22 40 Z" class="f-olive"/>
+        <path d="M40 20 L150 20 L176 30 L150 40 L40 40 Z" class="f-butter"/>
+        <path d="M150 20 L176 30 L150 40" class="line"/>
+        <path d="M166 26 L176 30 L166 34 Z" class="f-ink"/>
+        <path d="M40 30 L150 30" class="line thin"/>
+      </g>
+    </svg>
+  </div>
+
+  <p class="cover-sub">${esc((home.patch_text || "").replace(/\s*\n\s*/g, " ").replace(/^./, (m) => m.toUpperCase()))}, ${esc(home.felt_label || "CU Boulder")}.</p>
+
+  <div class="enter-wrap">
+    <svg class="doodle d-arrow" viewBox="0 0 200 90" aria-hidden="true"><path class="draw" pathLength="1" d="M8 70 C40 20 90 80 130 40 C150 22 168 30 186 44"/><path class="draw late" pathLength="1" d="M166 30 L188 46 L164 58"/></svg>
+    <a class="enter" href="${L.page("work")}"><span>${esc((home.enter_text || "Enter the portfolio").replace(/[\[\]]/g, ""))}</span> <span aria-hidden="true">→</span></a>
+  </div>
+
+  <!-- drawings -->
+  <svg class="doodle d-eye" viewBox="0 0 120 80" aria-hidden="true">
+    <g class="lid"><path class="draw" pathLength="1" d="M6 42 C30 8 90 8 114 42 C90 74 30 74 6 42 Z"/>
+    <g class="iris"><circle cx="60" cy="42" r="15" class="f-butter line"/><circle cx="60" cy="42" r="7" class="f-ink"/><circle cx="64" cy="38" r="2.4" class="f-cream"/></g></g>
+    <path class="draw late" pathLength="1" d="M30 18 L24 6 M48 12 L46 0 M68 12 L72 0 M88 18 L96 6"/>
+  </svg>
+
+  <svg class="doodle d-dog" viewBox="0 0 170 150" aria-hidden="true">
+    <g class="tail"><path class="draw" pathLength="1" d="M110 116 C128 112 138 96 134 80"/></g>
+    <path class="draw f-cream" pathLength="1" d="M54 64 C40 82 38 112 46 130 L112 130 C120 108 114 84 96 68"/>
+    <path class="draw f-cream" pathLength="1" d="M42 42 C42 24 64 14 80 22 C92 28 96 42 90 52 C100 52 104 58 100 64 C94 70 84 66 80 62 C70 70 52 68 44 58 C40 54 40 48 42 42 Z"/>
+    <path class="draw f-pink" pathLength="1" d="M50 28 C36 30 30 48 38 62 C46 54 50 44 56 34"/>
+    <circle cx="100" cy="56" r="3.4" class="f-ink"/>
+    <circle cx="70" cy="38" r="2.6" class="f-ink"/>
+    <path class="draw late" pathLength="1" d="M72 100 L74 130 M88 102 L90 130"/>
+    <g class="bubble"><path class="draw late" pathLength="1" d="M116 18 C116 6 160 6 160 20 C160 34 130 34 124 32 L112 42 L116 30 C114 26 116 22 116 18 Z"/><text x="138" y="25" text-anchor="middle">hi.</text></g>
+  </svg>
+
+  <svg class="doodle d-cam" viewBox="0 0 150 115" aria-hidden="true">
+    <g class="cam">
+      <path class="draw f-cream" pathLength="1" d="M44 36 L52 21 L88 21 L96 36"/>
+      <path class="draw f-orange" pathLength="1" d="M14 36 L126 36 C130 36 132 38 132 42 L132 98 C132 102 130 104 126 104 L14 104 C10 104 8 102 8 98 L8 42 C8 38 10 36 14 36 Z"/>
+      <circle cx="70" cy="70" r="24" class="f-cream"/>
+      <circle cx="70" cy="70" r="13" class="f-ink"/>
+      <circle cx="75" cy="65" r="3.5" class="f-cream"/>
+      <path class="f-butter" d="M104 44 L121 44 L121 54 L104 54 Z"/>
+      <path class="draw late" pathLength="1" d="M18 28 L32 28"/>
+    </g>
+    <g class="flash"><path d="M128 20 L142 6 M134 32 L149 28 M118 12 L119 -2"/></g>
+  </svg>
+  <svg class="doodle d-spiral" viewBox="0 0 100 100" aria-hidden="true"><path class="draw" pathLength="1" d="${spiral()}"/></svg>
+  <svg class="doodle d-star s1" viewBox="0 0 40 40" aria-hidden="true"><path class="f-orange line" d="M20 2 C22 14 26 18 38 20 C26 22 22 26 20 38 C18 26 14 22 2 20 C14 18 18 14 20 2 Z"/></svg>
+  <svg class="doodle d-star s2" viewBox="0 0 40 40" aria-hidden="true"><path class="f-olive line" d="M20 2 C22 14 26 18 38 20 C26 22 22 26 20 38 C18 26 14 22 2 20 C14 18 18 14 20 2 Z"/></svg>
+  <svg class="doodle d-star s3" viewBox="0 0 40 40" aria-hidden="true"><path class="f-pink line" d="M20 2 C22 14 26 18 38 20 C26 22 22 26 20 38 C18 26 14 22 2 20 C14 18 18 14 20 2 Z"/></svg>
+  <svg class="doodle d-squig" viewBox="0 0 220 30" aria-hidden="true"><path class="draw" pathLength="1" d="M4 18 q12 -14 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/></svg>
+
+  <p class="hint" aria-hidden="true">Go ahead, art direct this page. Click and drag to draw.</p>
+</main>`;
+  return shell({
     title: `${fullName}, ${home.role}`,
     description: `Portfolio of ${fullName}, ${home.role}.`,
     body,
-    page: "home",
+    page: "landing",
     depth: 0,
+    extraCss: rd("src/css/landing.css"),
   });
 }
 
@@ -341,7 +446,8 @@ const write = (rel, data) => {
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, data);
 };
-write("index.html", homePage());
+write("index.html", landingPage());
+write("work/index.html", workPage());
 campaigns.forEach((c, i) => write(`${c.slug}/index.html`, campaignPage(c, i)));
 write("about/index.html", aboutPage());
 write(
