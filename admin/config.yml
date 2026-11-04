@@ -44,6 +44,7 @@ collections:
             widget: list
             fields:
               - { label: "Photo", name: image, widget: image, required: false }
+              - { label: "Caption (optional)", name: caption, widget: string, required: false }
               - { label: "Description (for screen readers)", name: alt, widget: string, required: false }
           - { label: "Email", name: email, widget: string, required: false }
           - { label: "LinkedIn link", name: linkedin, widget: string, required: false }

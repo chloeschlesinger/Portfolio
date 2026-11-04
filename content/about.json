@@ -3,19 +3,23 @@
   "photos": [
     {
       "image": "/uploads/fullsizerender.jpeg",
-      "alt": ""
+      "alt": "",
+      "caption": "Saying hi to a dog. Two, actually."
     },
     {
       "image": "/uploads/img_2500.jpeg",
-      "alt": ""
+      "alt": "",
+      "caption": "The Stanley Hotel. Favorite movie: The Shining."
     },
     {
       "image": "/uploads/img_8590.jpeg",
-      "alt": ""
+      "alt": "",
+      "caption": "Still saying hi."
     },
     {
       "image": "/uploads/img_2624.jpeg",
-      "alt": ""
+      "alt": "",
+      "caption": "Trying a new recipe. It worked."
     }
   ],
   "badge": "About me",
