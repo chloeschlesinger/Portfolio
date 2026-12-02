@@ -88,7 +88,35 @@ img{max-width:100%}
   clip-path:polygon(0 0,100% 0,100% 62%,90% 100%,78% 55%,66% 90%,52% 48%,40% 96%,28% 58%,14% 100%,0 60%)}
 .hint{position:absolute;right:clamp(20px,3vw,40px);bottom:clamp(14px,2.4vh,26px);color:var(--cream);font-size:14px;font-weight:500;opacity:.8}
 
-/* ---------- inner pages ---------- */
+
+/* ---------- inner pages, notebook-on-the-wall ---------- */
+.wallpage{background:var(--green);min-height:100vh;padding-bottom:40px}
+.wallpage .top nav{flex-wrap:wrap;justify-content:flex-end}
+.wallpage .top nav a[aria-current]{color:var(--blush)}
+.notebook{position:relative;width:min(1240px,calc(100vw - 32px));margin:34px auto 0;background:var(--sheet);color:var(--ink);
+  padding:56px clamp(20px,4.4vw,64px) 64px clamp(60px,7.4vw,104px);
+  background-image:var(--grain),linear-gradient(90deg,transparent 0 calc(clamp(60px,7.4vw,104px) - 22px),rgba(216,175,168,.9) 0 calc(clamp(60px,7.4vw,104px) - 20px),transparent 0),repeating-linear-gradient(180deg,transparent 0 31px,rgba(142,151,198,.42) 31px 32px);
+  background-size:260px 260px,100% 100%,100% 32px;
+  clip-path:polygon(0 .25%,9% 0,23% .2%,41% 0,60% .22%,79% 0,100% .2%,100% 100%,0 100%);box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+.notebook::before{content:"";position:absolute;left:clamp(16px,2.2vw,30px);top:0;bottom:0;width:20px;
+  background:radial-gradient(circle at 10px 10px,var(--green) 9px,rgba(0,0,0,.25) 10px,transparent 11px) 0 120px/20px 320px repeat-y}
+.notebook .tape{top:-18px}
+.notebook .bk-grid>*,.notebook .bk-two>*{background-image:var(--grain);background-size:240px}
+.lbl{margin:64px 0 18px!important;font-size:36px!important;padding-bottom:14px!important;border:0!important;display:flex;align-items:center;gap:12px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12' viewBox='0 0 48 12'%3E%3Cpath d='M0 6 q6 -7 12 0 t12 0 t12 0 t12 0' fill='none' stroke='%233B2B24' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/48px 12px repeat-x}
+.lbl svg{width:24px;height:24px;flex:none}.lbl svg path{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.taped{position:relative;display:block}
+.taped::before{content:"";position:absolute;z-index:2;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;transform:rotate(-4deg);background:rgba(222,212,186,.88);
+  background-image:var(--grain);background-size:180px;box-shadow:0 1px 2px rgba(0,0,0,.12);clip-path:polygon(0 10%,12% 0,34% 8%,56% 0,80% 8%,100% 0,96% 50%,100% 100%,76% 92%,52% 100%,28% 92%,0 100%,4% 50%)}
+.taped:nth-of-type(2n)::before{transform:rotate(5deg);left:42%}
+.taped img{box-shadow:0 6px 14px -8px rgba(30,25,20,.45)}
+.wall-tabs{width:min(1240px,calc(100vw - 32px));margin:-1px auto 0}
+.wall-tabs .tabs{justify-content:center;padding:0}
+.wall-tabs .tab{height:220px;max-width:120px}.wall-tabs .tab .t{font-size:24px}
+.wall-tabs .hint2{text-align:center;color:var(--cream);font-size:14px;font-weight:500;opacity:.85;margin:22px 0 0}
+@media (max-width:760px){.wallpage .top{flex-direction:column;align-items:flex-start;gap:10px}.wallpage .top nav{justify-content:flex-start;gap:6px 16px;font-size:14px}.notebook{width:calc(100vw - 24px);padding:40px 16px 48px 52px}.notebook::before{left:14px}.lbl{font-size:28px!important}.wall-tabs .tab{height:170px}.wall-tabs .tab .t{font-size:17px}}
+
+/* ---------- inner pages (old) ---------- */
 .page{background:var(--tan);color:var(--ink);padding:0 5vw}
 .page header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:20px 0;font-size:15px;font-weight:500}
 .page header nav{display:flex;flex-wrap:wrap;gap:26px}
@@ -118,7 +146,7 @@ img{max-width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style></head>
-<body><script>if(!/static/.test(location.search))document.documentElement.className="js"</script><div class="page"><header><a href="index.html" class="bk-cond" style="font-size:24px">CS</a><nav aria-label="Pages"><a href="index.html">Home</a><a href="godox.html" aria-current=page>Godox</a><a href="strip-jerky.html">Strip Jerky</a><a href="cesar.html">Cesar</a><a href="about.html">About</a><a href="about.html#contact">Contact</a></nav></header>
+<body><script>if(!/static/.test(location.search))document.documentElement.className="js"</script><div class="wall wallpage"><header class="top"><a href="index.html" class="logo bk-cond" aria-label="Chloe Schlesinger, cover">CS</a><nav aria-label="Pages"><a href="index.html">Home</a><a href="godox.html" aria-current=page>Godox</a><a href="strip-jerky.html">Strip Jerky</a><a href="cesar.html">Cesar</a><a href="about.html">About</a><a href="about.html#contact">Contact</a></nav></header><main class="notebook"><i class="tape l"></i><i class="tape r"></i>
 <section class="bk-grid" style="display: grid; grid-template-columns: 40.6fr 39.8fr 19.6fr; grid-template-rows: 380px 110px; gap: 8px">
 <div style="grid-column: 1; grid-row: 1 / 3; background: #8E97C6; color: #2E3340; padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between">
 <span class="bk-cond" style="font-size: 64px; line-height: 0.9">Project 01</span>
@@ -137,33 +165,32 @@ img{max-width:100%}
 <span style="font-size: 15px; font-weight: 500; margin-top: 2px">Creators 18–30</span>
 </div>
 </section>
-<h2 class="bk-cond" style="margin: 56px 0 14px; font-size: 34px; padding-bottom: 8px; border-bottom: 2px solid #3B2B24">Concept board</h2>
-<img class="rise" src="img/newnew222.jpg" alt="Godox C100 concept board" loading="lazy" style="width: 100%; display: block">
-<h2 class="bk-cond" style="margin: 56px 0 14px; font-size: 34px; padding-bottom: 8px; border-bottom: 2px solid #3B2B24">Posters</h2>
+<h2 class="bk-cond lbl">Concept board<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#D8AFA8" d="M20 2 C22 14 26 18 38 20 C26 22 22 26 20 38 C18 26 14 22 2 20 C14 18 18 14 20 2 Z"/></svg></h2>
+<span class="taped rise"><img src="img/newnew222.jpg" alt="Godox C100 concept board" loading="lazy" style="width: 100%; display: block"></span>
+<h2 class="bk-cond lbl">Posters<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#8E97C6" d="M20 2 C22 14 26 18 38 20 C26 22 22 26 20 38 C18 26 14 22 2 20 C14 18 18 14 20 2 Z"/></svg></h2>
 <div class="bk-two" style="background: #8E97C6; padding: 48px 4vw; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3vw; align-items: end">
-<img class="rise" src="img/phone.jpg" alt="Godox C100 poster" loading="lazy" style="width: 100%; display: block">
-<img class="rise" src="img/gg.jpg" alt="Godox C100 poster" loading="lazy" style="width: 100%; display: block">
-<img class="rise" src="img/sss.jpg" alt="Godox C100 poster" loading="lazy" style="width: 100%; display: block">
+<span class="taped rise"><img src="img/phone.jpg" alt="Godox C100 poster" loading="lazy" style="width: 100%; display: block"></span>
+<span class="taped rise"><img src="img/gg.jpg" alt="Godox C100 poster" loading="lazy" style="width: 100%; display: block"></span>
+<span class="taped rise"><img src="img/sss.jpg" alt="Godox C100 poster" loading="lazy" style="width: 100%; display: block"></span>
 </div>
 <div class="bk-two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px">
 <div style="background: #D8AFA8; padding: 26px 30px"><h3 class="bk-cond" style="margin: 0 0 8px; font-size: 30px">Challenge</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">Young creators film everything, and end up watching their best moments through a screen.</p></div>
 <div style="background: #9C6A12; color: #FFFDF1; padding: 26px 30px"><h3 class="bk-cond" style="margin: 0 0 8px; font-size: 30px">Idea</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">“You captured it. Did you see it?” The C100’s open viewfinder lets you shoot and still be there.</p></div>
 </div>
 <p style="margin: 18px 0 0; font-size: 15px"><b style="text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px">Made</b>   Posters · Billboard · Subway · Photo booth · Postcard</p>
-<h2 class="bk-cond" style="margin: 56px 0 14px; font-size: 34px; padding-bottom: 8px; border-bottom: 2px solid #3B2B24">Out in the world</h2>
+<h2 class="bk-cond lbl">Out in the world<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#9C6A12" d="M20 2 C22 14 26 18 38 20 C26 22 22 26 20 38 C18 26 14 22 2 20 C14 18 18 14 20 2 Z"/></svg></h2>
 <div style="background: #8E97C6; padding: 48px 5vw; display: flex; flex-direction: column; gap: 40px">
-<img class="rise" src="img/gx_billboard.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block">
-<div class="bk-two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center"><img class="rise" src="img/gx_booth.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"><img class="rise" src="img/gx_photostrip.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></div>
-<img class="rise" src="img/gx_mona.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block">
-<div class="bk-two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center"><img class="rise" src="img/gx_flatiron.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"><img class="rise" src="img/tt.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></div>
-<div class="bk-two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center"><img class="rise" src="img/rr.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"><img class="rise" src="img/subway.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></div>
-<img class="rise" src="img/seeeeee.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block">
-<img class="rise" src="img/stamppp.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block">
-<img class="rise" src="img/diner2.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block">
+<span class="taped rise"><img src="img/gx_billboard.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></span>
+<div class="bk-two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center"><span class="taped rise"><img src="img/gx_booth.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></span><span class="taped rise"><img src="img/gx_photostrip.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></span></div>
+<span class="taped rise"><img src="img/gx_mona.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></span>
+<div class="bk-two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center"><span class="taped rise"><img src="img/gx_flatiron.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></span><span class="taped rise"><img src="img/tt.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></span></div>
+<div class="bk-two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center"><span class="taped rise"><img src="img/rr.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></span><span class="taped rise"><img src="img/subway.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></span></div>
+<span class="taped rise"><img src="img/seeeeee.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></span>
+<span class="taped rise"><img src="img/stamppp.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></span>
+<span class="taped rise"><img src="img/diner2.jpg" alt="Godox C100 campaign image" loading="lazy" style="width: 100%; display: block"></span>
 </div>
-<a href="strip-jerky.html" class="bk-cond" style="display:flex;justify-content:space-between;align-items:center;margin-top:56px;background:#5A1F45;color:#EDD3B2;padding:30px 32px;font-size:min(6vw,84px);line-height:1"><span>Next up: Strip Jerky</span><span>→</span></a><section class="page-end"><div class="edge"></div><nav class="tabs" aria-label="Pages (tear-off tabs)"><a class="tab" href="strip-jerky.html" style="clip-path:polygon(0% 0%,100% 0%,100.0% 98.8%,91.7% 93.0%,83.3% 88.3%,75.0% 91.6%,66.7% 89.9%,58.3% 87.9%,50.0% 92.0%,41.7% 93.7%,33.3% 95.9%,25.0% 99.8%,16.7% 95.6%,8.3% 91.3%,0.0% 89.2%)"><span class="t" style="color:#5A1F45"><b>02</b>Strip Jerky</span></a><a class="tab" href="cesar.html" style="clip-path:polygon(0% 0%,100% 0%,100.0% 87.2%,91.7% 88.1%,83.3% 95.2%,75.0% 86.2%,66.7% 97.6%,58.3% 88.6%,50.0% 89.9%,41.7% 88.0%,33.3% 93.5%,25.0% 94.5%,16.7% 90.5%,8.3% 87.8%,0.0% 98.0%)"><span class="t" style="color:#9C6A12"><b>03</b>Cesar</span></a><a class="tab" href="about.html" style="clip-path:polygon(0% 0%,100% 0%,100.0% 99.3%,91.7% 95.2%,83.3% 96.4%,75.0% 92.4%,66.7% 98.2%,58.3% 99.3%,50.0% 95.5%,41.7% 93.8%,33.3% 91.6%,25.0% 91.5%,16.7% 92.7%,8.3% 91.6%,0.0% 88.7%)"><span class="t" style="color:#4E6255"><b></b>About me</span></a><a class="tab" href="index.html" style="clip-path:polygon(0% 0%,100% 0%,100.0% 99.8%,91.7% 92.2%,83.3% 87.5%,75.0% 94.4%,66.7% 87.4%,58.3% 93.9%,50.0% 93.5%,41.7% 99.3%,33.3% 94.6%,25.0% 87.0%,16.7% 88.9%,8.3% 91.3%,0.0% 94.9%)"><span class="t" style="color:#3B2B24"><b>←</b>Cover</span></a><span class="stub" style="height:40px;clip-path:polygon(0% 0%,100% 0%,100.0% 99.4%,87.5% 94.4%,75.0% 92.6%,62.5% 87.6%,50.0% 92.8%,37.5% 99.7%,25.0% 92.7%,12.5% 90.4%,0.0% 88.0%)" aria-hidden="true"></span><span class="stub" style="height:96px;clip-path:polygon(0% 0%,100% 0%,100.0% 96.5%,87.5% 96.4%,75.0% 92.7%,62.5% 95.7%,50.0% 93.2%,37.5% 88.9%,25.0% 99.3%,12.5% 91.1%,0.0% 95.7%)" aria-hidden="true"></span></nav>
-<p>tear one off ↑</p>
-<footer class="foot"><div class="bk-cond">Chloe Schlesinger</div><div><a href="mailto:cschlesinger3@gmail.com">cschlesinger3@gmail.com</a> · <a href="https://www.linkedin.com/in/chloe-schlesinger-056737276" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></div></footer></section></div><script>
+<a href="strip-jerky.html" class="bk-cond" style="display:flex;justify-content:space-between;align-items:center;margin-top:56px;background:#5A1F45;color:#EDD3B2;padding:30px 32px;font-size:min(6vw,84px);line-height:1"><span>Next up: Strip Jerky</span><span>→</span></a></main><div class="wall-tabs"><nav class="tabs" aria-label="Pages (tear-off tabs)"><a class="tab" href="strip-jerky.html" style="clip-path:polygon(0% 0%,100% 0%,100.0% 98.8%,91.7% 93.0%,83.3% 88.3%,75.0% 91.6%,66.7% 89.9%,58.3% 87.9%,50.0% 92.0%,41.7% 93.7%,33.3% 95.9%,25.0% 99.8%,16.7% 95.6%,8.3% 91.3%,0.0% 89.2%)"><span class="t" style="color:#5A1F45"><b>02</b>Strip Jerky</span></a><a class="tab" href="cesar.html" style="clip-path:polygon(0% 0%,100% 0%,100.0% 87.2%,91.7% 88.1%,83.3% 95.2%,75.0% 86.2%,66.7% 97.6%,58.3% 88.6%,50.0% 89.9%,41.7% 88.0%,33.3% 93.5%,25.0% 94.5%,16.7% 90.5%,8.3% 87.8%,0.0% 98.0%)"><span class="t" style="color:#9C6A12"><b>03</b>Cesar</span></a><a class="tab" href="about.html" style="clip-path:polygon(0% 0%,100% 0%,100.0% 99.3%,91.7% 95.2%,83.3% 96.4%,75.0% 92.4%,66.7% 98.2%,58.3% 99.3%,50.0% 95.5%,41.7% 93.8%,33.3% 91.6%,25.0% 91.5%,16.7% 92.7%,8.3% 91.6%,0.0% 88.7%)"><span class="t" style="color:#4E6255"><b></b>About me</span></a><a class="tab" href="index.html" style="clip-path:polygon(0% 0%,100% 0%,100.0% 99.8%,91.7% 92.2%,83.3% 87.5%,75.0% 94.4%,66.7% 87.4%,58.3% 93.9%,50.0% 93.5%,41.7% 99.3%,33.3% 94.6%,25.0% 87.0%,16.7% 88.9%,8.3% 91.3%,0.0% 94.9%)"><span class="t" style="color:#3B2B24"><b>←</b>Cover</span></a><span class="stub" style="height:40px;clip-path:polygon(0% 0%,100% 0%,100.0% 99.4%,87.5% 94.4%,75.0% 92.6%,62.5% 87.6%,50.0% 92.8%,37.5% 99.7%,25.0% 92.7%,12.5% 90.4%,0.0% 88.0%)" aria-hidden="true"></span><span class="stub" style="height:96px;clip-path:polygon(0% 0%,100% 0%,100.0% 96.5%,87.5% 96.4%,75.0% 92.7%,62.5% 95.7%,50.0% 93.2%,37.5% 88.9%,25.0% 99.3%,12.5% 91.1%,0.0% 95.7%)" aria-hidden="true"></span></nav><p class="hint2">tear one off ↑</p>
+<footer class="foot"><div class="bk-cond">Chloe Schlesinger</div><div><a href="mailto:cschlesinger3@gmail.com">cschlesinger3@gmail.com</a> · <a href="https://www.linkedin.com/in/chloe-schlesinger-056737276" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></div></footer></div></div><script>
 (function(){
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 document.addEventListener("click",function(e){
