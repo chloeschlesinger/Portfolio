@@ -21,7 +21,7 @@ img{max-width:100%}
 
 /* ---------- the flyer ---------- */
 .flyer{position:relative;width:min(1140px,calc(100vw - 40px));margin:clamp(18px,3.4vh,34px) auto 0;
-  animation:drop .9s cubic-bezier(.2,.9,.3,1.15) both}
+}
 @keyframes drop{from{transform:translateY(-40px) rotate(-1.2deg);opacity:0}to{transform:none;opacity:1}}
 .sheet{position:relative;background:var(--sheet);padding:clamp(28px,6.6vh,64px) clamp(28px,5vw,72px) clamp(28px,6.4vh,60px) clamp(56px,8vw,96px);
   background-image:var(--grain),
@@ -38,11 +38,11 @@ img{max-width:100%}
   clip-path:polygon(0 8%,10% 0,30% 6%,52% 0,76% 6%,100% 0,95% 50%,100% 100%,72% 94%,48% 100%,24% 94%,0 100%,5% 52%)}
 .tape.l{left:3%;transform:rotate(-24deg)}.tape.r{right:1%;transform:rotate(22deg)}
 .cover{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:20px;position:relative;z-index:2}
-.name{margin:0;font-size:min(9.4vw,15.5vh,140px);line-height:.88;white-space:nowrap;color:var(--blush);
+.name{margin:0;font-size:min(9vw,15vh,134px);line-height:.98;letter-spacing:.035em;white-space:nowrap;color:var(--blush);
   text-shadow:-1px -1px 0 rgba(90,31,69,.5),1px 1px 0 rgba(90,31,69,.5),2px 3px 0 rgba(90,31,69,.12)}
 .name span{display:block}
 .name .lt{display:inline-block;transition:transform .45s cubic-bezier(.34,1.8,.5,1)}
-.name .lt:hover{transform:translateY(-10px) rotate(var(--r))}
+
 .role{display:inline-block;margin:clamp(10px,2vh,20px) 0 0 -14px;background:var(--peri);color:var(--ink);font-size:min(4.2vw,6.2vh,58px);line-height:1;padding:.14em .32em .1em;
   background-image:var(--grain);background-size:200px}
 .school{margin:clamp(12px,2.4vh,22px) 0 0;font-size:clamp(14px,1.55vw,20px);font-weight:500}
@@ -52,22 +52,19 @@ img{max-width:100%}
 @keyframes hop{35%{transform:translateY(-12%) rotate(-8deg)}65%{transform:rotate(6deg)}}
 
 
-.doodles path,.doodles circle{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#hand)}
+.doodles path,.doodles circle{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .doodles .f-cream{fill:var(--cream)}.doodles .f-blush{fill:var(--blush)}.doodles .f-ochre{fill:var(--ochre)}.doodles .f-peri{fill:var(--peri)}.doodles .f-ink{fill:var(--ink);stroke:none}
 .doodles text{font-family:Inter,sans-serif;font-weight:700;font-size:15px;fill:var(--ink)}
-.js .doodles .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s cubic-bezier(.4,0,.2,1) .7s forwards}
-.js .doodles .draw.late{animation-delay:1.6s}
-.js .doodles .draw[class*="f-"]{fill-opacity:0;animation:draw 1.3s cubic-bezier(.4,0,.2,1) .7s forwards,fillin .5s ease 1.8s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fillin{to{fill-opacity:1}}
 .d-eye .lid{animation:blink 5.5s infinite;transform-box:fill-box;transform-origin:50% 55%}
 .d-eye .iris{transition:transform .25s ease-out}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-.d-dog .tail{animation:wag .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0% 100%}
+.d-dog .tail{transform-box:fill-box;transform-origin:0% 100%}.d-dog:hover .tail{animation:wag .25s ease-in-out infinite alternate}.d-dog{cursor:pointer}
 @keyframes wag{to{transform:rotate(18deg)}}
-.d-dog .bubble{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
-.d-cam .cam{animation:click 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+.d-dog .bubble{}@keyframes bob{50%{transform:translateY(-4px)}}
+.d-cam .cam{}
 @keyframes click{0%,86%,100%{transform:none}90%{transform:scale(.94) rotate(-2deg)}}
-.d-cam .flash{opacity:0;animation:flash 4s steps(1) infinite}.d-cam .flash path{stroke:var(--ochre);stroke-width:4}
+.d-cam .flash{display:none}.d-cam .flash path{stroke:var(--ochre);stroke-width:4}
 @keyframes flash{0%,88%{opacity:0}89%,96%{opacity:1}97%,100%{opacity:0}}
 .d-star{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}.d-star.s2{animation-delay:.9s}.d-star.s3{animation-delay:1.7s}
 @keyframes tw{50%{transform:scale(.7) rotate(20deg)}}
