@@ -46,10 +46,32 @@ img{max-width:100%}
 .role{display:inline-block;margin:clamp(10px,2vh,20px) 0 0 -14px;background:var(--peri);color:var(--ink);font-size:min(4.2vw,6.2vh,58px);line-height:1;padding:.14em .32em .1em;
   background-image:var(--grain);background-size:200px}
 .school{margin:clamp(12px,2.4vh,22px) 0 0;font-size:clamp(14px,1.55vw,20px);font-weight:500}
-.figs{width:100%;max-height:min(40vh,360px);overflow:visible}
+.figs{width:100%;max-height:min(46vh,400px);overflow:visible}
 .fig{transform-box:fill-box;transform-origin:50% 100%;cursor:pointer}
 .fig:hover{animation:hop .55s cubic-bezier(.3,.7,.4,1)}
 @keyframes hop{35%{transform:translateY(-12%) rotate(-8deg)}65%{transform:rotate(6deg)}}
+
+
+.doodles path,.doodles circle{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:url(#hand)}
+.doodles .f-cream{fill:var(--cream)}.doodles .f-blush{fill:var(--blush)}.doodles .f-ochre{fill:var(--ochre)}.doodles .f-peri{fill:var(--peri)}.doodles .f-ink{fill:var(--ink);stroke:none}
+.doodles text{font-family:Inter,sans-serif;font-weight:700;font-size:15px;fill:var(--ink)}
+.js .doodles .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s cubic-bezier(.4,0,.2,1) .7s forwards}
+.js .doodles .draw.late{animation-delay:1.6s}
+.js .doodles .draw[class*="f-"]{fill-opacity:0;animation:draw 1.3s cubic-bezier(.4,0,.2,1) .7s forwards,fillin .5s ease 1.8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fillin{to{fill-opacity:1}}
+.d-eye .lid{animation:blink 5.5s infinite;transform-box:fill-box;transform-origin:50% 55%}
+.d-eye .iris{transition:transform .25s ease-out}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.d-dog .tail{animation:wag .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0% 100%}
+@keyframes wag{to{transform:rotate(18deg)}}
+.d-dog .bubble{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+.d-cam .cam{animation:click 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes click{0%,86%,100%{transform:none}90%{transform:scale(.94) rotate(-2deg)}}
+.d-cam .flash{opacity:0;animation:flash 4s steps(1) infinite}.d-cam .flash path{stroke:var(--ochre);stroke-width:4}
+@keyframes flash{0%,88%{opacity:0}89%,96%{opacity:1}97%,100%{opacity:0}}
+.d-star{animation:tw 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}.d-star.s2{animation-delay:.9s}.d-star.s3{animation-delay:1.7s}
+@keyframes tw{50%{transform:scale(.7) rotate(20deg)}}
+.doodles .d-spiral{transform-box:fill-box;transform-origin:50% 50%}
 
 /* ---------- tear-off tabs ---------- */
 .tabs{display:flex;gap:clamp(10px,1.6vw,22px);padding:0 clamp(40px,4.6vw,60px);margin-top:-1px;position:relative;z-index:1}
@@ -111,14 +133,14 @@ img{max-width:100%}
 <span class="bk-cond" style="font-size: 32px; line-height: 1">Art Director</span>
 <span style="font-size: 14px; font-weight: 500; margin-top: 4px">Strategic Communication, Creative Track · CU Boulder</span>
 </div>
-<div aria-hidden="true" style="grid-column: 3; grid-row: 2; background: #9C6A12; display: flex; align-items: center; justify-content: center; padding: 10px"><svg viewBox="0 0 490 120" aria-hidden="true" style="width: 92%; max-height: 90px"><g transform="translate(0 10) scale(0.5 0.5) rotate(-8 100 105)"><g fill="none" stroke="#8E97C6" stroke-linejoin="round"><path d="M100 52 Q 100 84 100 116" stroke-width="36"></path><path d="M90 58 Q 70 40 52 16" stroke-width="20"></path><path d="M110 58 Q 130 40 148 16" stroke-width="20"></path><path d="M95 112 Q 78 150 60 192" stroke-width="24"></path><path d="M105 112 Q 122 150 140 192" stroke-width="24"></path></g><circle cx="100" cy="27" r="16" fill="#8E97C6"></circle></g><g transform="translate(195.0 0) scale(-0.5 0.5) rotate(10 100 105)"><g fill="none" stroke="#C9D4C2" stroke-linejoin="round"><path d="M100 52 Q 96 86 104 118" stroke-width="36"></path><path d="M92 62 L 40 72" stroke-width="20"></path><path d="M110 60 Q 140 50 160 28" stroke-width="20"></path><path d="M96 114 Q 90 150 84 196" stroke-width="24"></path><path d="M108 114 Q 140 134 172 146" stroke-width="24"></path></g><circle cx="100" cy="27" r="16" fill="#C9D4C2"></circle></g><g transform="translate(190 12) scale(0.5 0.5) rotate(6 100 105)"><g fill="none" stroke="#D8AFA8" stroke-linejoin="round"><path d="M101 52 Q 97 84 103 116" stroke-width="36"></path><path d="M91 60 Q 68 44 50 14" stroke-width="20"></path><path d="M111 62 Q 138 72 168 56" stroke-width="20"></path><path d="M95 112 Q 80 150 56 192" stroke-width="24"></path><path d="M108 112 Q 132 140 148 172 L 176 170" stroke-width="24"></path></g><circle cx="101" cy="27" r="16" fill="#D8AFA8"></circle></g><g transform="translate(290 2) scale(0.5 0.5) rotate(14 100 105)"><g fill="none" stroke="#4E6255" stroke-linejoin="round"><path d="M100 52 Q 100 84 100 116" stroke-width="36"></path><path d="M90 58 Q 70 40 52 16" stroke-width="20"></path><path d="M110 58 Q 130 40 148 16" stroke-width="20"></path><path d="M95 112 Q 78 150 60 192" stroke-width="24"></path><path d="M105 112 Q 122 150 140 192" stroke-width="24"></path></g><circle cx="100" cy="27" r="16" fill="#4E6255"></circle></g><g transform="translate(380 10) scale(0.5 0.5) rotate(-6 100 105)"><g fill="none" stroke="#5A1F45" stroke-linejoin="round"><path d="M100 52 Q 96 86 104 118" stroke-width="36"></path><path d="M92 62 L 40 72" stroke-width="20"></path><path d="M110 60 Q 140 50 160 28" stroke-width="20"></path><path d="M96 114 Q 90 150 84 196" stroke-width="24"></path><path d="M108 114 Q 140 134 172 146" stroke-width="24"></path></g><circle cx="100" cy="27" r="16" fill="#5A1F45"></circle></g></svg></div>
+<div aria-hidden="true" style="grid-column: 3; grid-row: 2; background: #9C6A12; display: flex; align-items: center; justify-content: center; padding: 10px"><svg class="doodles" viewBox="30 0 140 135" style="height: 96px" aria-hidden="true"><defs><filter id="hand" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g class="d-dog" ><g class="tail"><path class="draw" pathLength="1" d="M110 116 C128 112 138 96 134 80"/></g><path class="draw f-cream" pathLength="1" d="M54 64 C40 82 38 112 46 130 L112 130 C120 108 114 84 96 68"/><path class="draw f-cream" pathLength="1" d="M42 42 C42 24 64 14 80 22 C92 28 96 42 90 52 C100 52 104 58 100 64 C94 70 84 66 80 62 C70 70 52 68 44 58 C40 54 40 48 42 42 Z"/><path class="draw f-blush" pathLength="1" d="M50 28 C36 30 30 48 38 62 C46 54 50 44 56 34"/><circle cx="100" cy="56" r="3.4" class="f-ink"/><circle cx="70" cy="38" r="2.6" class="f-ink"/><path class="draw late" pathLength="1" d="M72 100 L74 130 M88 102 L90 130"/><g class="bubble"><path class="draw late f-cream" pathLength="1" d="M116 18 C116 6 160 6 160 20 C160 34 130 34 124 32 L112 42 L116 30 C114 26 116 22 116 18 Z"/><text x="138" y="25" text-anchor="middle">hi.</text></g></g></svg></div>
 </section>
 <div class="bk-two" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5vw; padding: 48px 0 8px">
 <p style="margin: 0; font-size: 19px; line-height: 1.6">You’ll probably find me trying a new recipe, watching a movie, or stopping whatever I’m doing to say hi to a dog. My favorite movie is The Shining, which probably says something about me, but I’d rather not look into it too much. I love a good conversation, finding new places to explore, and picking up random hobbies that I get way too invested in. I’m easily entertained, endlessly curious, and always looking for my next obsession.</p>
 <dl style="margin: 0; font-size: 15px; border-top: 2px solid #3B2B24">
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #3B2B24"><dt class="bk-cond" style="font-size: 20px">Email</dt><dd style="margin: 0"><a href="mailto:cschlesinger3@gmail.com">cschlesinger3@gmail.com</a></dd></div>
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #3B2B24"><dt class="bk-cond" style="font-size: 20px">LinkedIn</dt><dd style="margin: 0"><a href="https://www.linkedin.com/in/chloe-schlesinger-056737276" target="_blank" rel="noopener">chloe-schlesinger ↗</a></dd></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #3B2B24"><dt class="bk-cond" style="font-size: 20px">Résumé</dt><dd style="margin: 0"><a href="../uploads/untitled-document-73-.pdf" target="_blank" rel="noopener">Download ↗</a></dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #3B2B24"><dt class="bk-cond" style="font-size: 20px">Résumé</dt><dd style="margin: 0"><a href="resume.pdf" target="_blank" rel="noopener">Download ↗</a></dd></div>
 </dl>
 </div>
 <h2 class="bk-cond" style="margin: 56px 0 14px; font-size: 34px; padding-bottom: 8px; border-bottom: 2px solid #3B2B24">A few of my favorite things</h2>
@@ -134,7 +156,7 @@ img{max-width:100%}
 </section>
 <section class="page-end"><div class="edge"></div><nav class="tabs" aria-label="Pages (tear-off tabs)"><a class="tab" href="godox.html" style="clip-path:polygon(0% 0%,100% 0%,100.0% 89.0%,91.7% 90.2%,83.3% 87.7%,75.0% 96.9%,66.7% 99.2%,58.3% 95.0%,50.0% 91.1%,41.7% 89.5%,33.3% 87.9%,25.0% 92.5%,16.7% 96.5%,8.3% 87.3%,0.0% 98.4%)"><span class="t" style="color:#8E97C6"><b>01</b>Godox C100</span></a><a class="tab" href="strip-jerky.html" style="clip-path:polygon(0% 0%,100% 0%,100.0% 88.3%,91.7% 95.3%,83.3% 89.1%,75.0% 95.9%,66.7% 99.9%,58.3% 91.7%,50.0% 91.9%,41.7% 91.0%,33.3% 87.3%,25.0% 91.1%,16.7% 90.7%,8.3% 92.4%,0.0% 95.8%)"><span class="t" style="color:#5A1F45"><b>02</b>Strip Jerky</span></a><a class="tab" href="cesar.html" style="clip-path:polygon(0% 0%,100% 0%,100.0% 91.4%,91.7% 93.2%,83.3% 90.1%,75.0% 99.5%,66.7% 87.6%,58.3% 98.9%,50.0% 89.2%,41.7% 98.3%,33.3% 87.2%,25.0% 89.8%,16.7% 98.7%,8.3% 88.5%,0.0% 96.6%)"><span class="t" style="color:#9C6A12"><b>03</b>Cesar</span></a><a class="tab" href="index.html" style="clip-path:polygon(0% 0%,100% 0%,100.0% 97.5%,91.7% 97.9%,83.3% 95.5%,75.0% 99.2%,66.7% 91.7%,58.3% 93.5%,50.0% 93.2%,41.7% 92.9%,33.3% 90.6%,25.0% 89.9%,16.7% 97.2%,8.3% 88.6%,0.0% 98.5%)"><span class="t" style="color:#3B2B24"><b>←</b>Cover</span></a><span class="stub" style="height:40px;clip-path:polygon(0% 0%,100% 0%,100.0% 89.8%,87.5% 86.2%,75.0% 87.2%,62.5% 89.6%,50.0% 94.5%,37.5% 89.1%,25.0% 89.7%,12.5% 87.7%,0.0% 86.2%)" aria-hidden="true"></span><span class="stub" style="height:96px;clip-path:polygon(0% 0%,100% 0%,100.0% 99.9%,87.5% 91.8%,75.0% 98.8%,62.5% 94.7%,50.0% 86.6%,37.5% 95.9%,25.0% 99.1%,12.5% 99.6%,0.0% 89.7%)" aria-hidden="true"></span></nav>
 <p>tear one off ↑</p>
-<footer class="foot"><div class="bk-cond">Chloe Schlesinger</div><div><a href="mailto:cschlesinger3@gmail.com">cschlesinger3@gmail.com</a> · <a href="https://www.linkedin.com/in/chloe-schlesinger-056737276" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="../uploads/untitled-document-73-.pdf" target="_blank" rel="noopener">Résumé ↗</a></div></footer></section></div><script>
+<footer class="foot"><div class="bk-cond">Chloe Schlesinger</div><div><a href="mailto:cschlesinger3@gmail.com">cschlesinger3@gmail.com</a> · <a href="https://www.linkedin.com/in/chloe-schlesinger-056737276" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></div></footer></section></div><script>
 (function(){
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 document.addEventListener("click",function(e){
@@ -145,6 +167,7 @@ document.addEventListener("click",function(e){
   setTimeout(function(){location.href=a.getAttribute("href");},760);
 });
 window.addEventListener("pageshow",function(){document.querySelectorAll(".tab.tearing").forEach(function(t){t.classList.remove("tearing")});document.querySelectorAll(".remnant").forEach(function(t){t.remove()});});
+var iris=document.querySelector(".d-eye .iris");if(iris&&!reduce){var eye=document.querySelector(".d-eye");addEventListener("pointermove",function(e){var b=eye.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/300);iris.style.transform="translate("+(dx/d*11*k).toFixed(1)+"px,"+(dy/d*7*k).toFixed(1)+"px)"});}
 var els=document.querySelectorAll(".rise");
 if("IntersectionObserver" in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px"});els.forEach(function(el){io.observe(el)});}
 else els.forEach(function(el){el.classList.add("in")});
