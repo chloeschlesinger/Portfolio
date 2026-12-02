@@ -136,10 +136,28 @@ img{max-width:100%}
 .foot .bk-cond{font-size:20px;letter-spacing:.06em}.foot div{font-size:13px;font-weight:500}
 
 @media (max-width:760px){
- .name{font-size:13.2vw!important}.name span{white-space:nowrap}
+ .name{font-size:11.4vw!important;letter-spacing:.05em!important;line-height:1.04!important}.name span{white-space:nowrap}
  .tab .t{font-size:18px}.sheet{padding-left:64px;padding-right:22px}
- .bk-grid{grid-template-columns:1fr!important;grid-template-rows:auto!important}.bk-grid>*{grid-column:auto!important;grid-row:auto!important;min-height:160px}.bk-two{grid-template-columns:1fr!important}
- .cover{grid-template-columns:1fr}.figs{max-height:210px}
+ .bk-grid{gap:4px!important}.bk-grid>*{padding:8px 9px!important}
+ .bk-grid[style*="150px 84px"]{grid-template-rows:74px 50px!important}
+ .bk-grid>div:nth-child(1)>.bk-cond:first-child{font-size:21px!important}
+ .bk-grid>div:nth-child(1)>.bk-cond:last-child{font-size:9px!important;line-height:1.15!important}
+ .bk-grid h1{font-size:27px!important}.bk-grid>div:nth-child(2) p{font-size:9.5px!important;margin-top:4px!important}
+ .bk-grid>div:nth-child(3) span:first-child,.bk-grid>div:nth-child(4) span:first-child{font-size:7px!important}
+ .bk-grid>div:nth-child(3) .bk-cond{font-size:12px!important}
+ .bk-grid>div:nth-child(4) span:last-child{font-size:8.5px!important;line-height:1.15!important}
+ .bk-grid[style*="400px 110px"]{grid-template-rows:150px 54px!important}
+ .bk-grid[style*="400px 110px"] h1{font-size:40px!important}
+ .bk-grid[style*="400px 110px"]>div:nth-child(3) .bk-cond{font-size:14px!important}.bk-grid[style*="400px 110px"]>div:nth-child(3) span:last-child{font-size:7px!important;margin-top:2px!important}
+ .bk-grid[style*="400px 110px"] svg{height:40px!important}.bk-grid[style*="400px 110px"] .taped::before{width:50px;height:14px;margin-left:-25px;top:-7px}
+ .bk-two[style*="1.1fr"]{grid-template-columns:1fr!important}
+ .bk-two[style*="1.1fr"] p{font-size:15px!important;line-height:1.55!important}
+ .bk-two[style*="repeat(2"][style*="gap: 8px"] .bk-cond{font-size:16px!important}.bk-two[style*="repeat(2"][style*="gap: 8px"]>div{padding:12px!important}.bk-two[style*="repeat(2"][style*="gap: 8px"] p{font-size:11.5px!important;line-height:1.4!important}
+ .bk-two[style*="gap: 40px"]{gap:12px!important}.bk-two[style*="padding: 48px 4vw"]{padding:22px 12px!important;gap:10px!important}
+ .taped::before{width:56px;height:16px;margin-left:-28px;top:-8px}
+ .cover{grid-template-columns:1fr;gap:8px}.figs{max-height:150px}
+ .sheet{padding-top:30px!important;padding-bottom:22px!important}.flyer{margin-top:22px}.role{margin-top:12px}.school{margin-top:12px;font-size:13px}
+ .tab{height:150px}
  .role{font-size:8vw}
  .top nav{font-size:15px;gap:16px}
  .tabs{padding:0 14px;gap:8px}.tab{height:180px}.stub:nth-of-type(n+3){display:none}
