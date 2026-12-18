@@ -181,7 +181,7 @@ figcaption{font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:up
  .cs-hero h1{font-size:clamp(30px,9.5vw,42px)}
  .meta{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;text-align:left;margin-top:22px}
  .meta dt{font-size:10px;opacity:.6}
- .meta dd{font-family:var(--hand);font-size:17px;letter-spacing:.04em;line-height:1.2;margin-top:2px}
+ .meta dd{font-family:var(--hand);font-size:15px;letter-spacing:.02em;line-height:1.2;margin-top:2px}
  .sec{padding-top:34px;padding-bottom:10px}
  .sec h2{font-size:21px}
  .sheet .sec{padding-top:28px}
