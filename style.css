@@ -190,3 +190,6 @@ figcaption{font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:up
  .next .big{font-size:clamp(28px,8.5vw,40px)}
  .next .sub{font-size:14px}
 }
+
+/* room for the extra Motion link on phones */
+@media(max-width:700px){.hd .nav{gap:12px}.hd .nav a{font-size:13px}}
