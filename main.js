@@ -26,8 +26,9 @@
   function show(i) {
     cur = (i + zoomables.length) % zoomables.length;
     lbi.src = zoomables[cur].src; lbi.alt = zoomables[cur].alt; lb.classList.add('on');
+    lb.classList.toggle('big', !!zoomables[cur].closest('.board')); lb.scrollTo(0, 0);
   }
-  function hide() { lb.classList.remove('on'); }
+  function hide() { lb.classList.remove('on', 'big'); }
   if (lb) {
     zoomables.forEach(function (im, i) { im.addEventListener('click', function () { show(i); }); });
     lb.addEventListener('click', hide);

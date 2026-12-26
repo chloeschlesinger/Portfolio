@@ -193,3 +193,29 @@ figcaption{font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:up
 
 /* room for the extra Motion link on phones */
 @media(max-width:700px){.hd .nav{gap:12px}.hd .nav a{font-size:13px}}
+
+/* her name in the bar on every inner page; it stays put while you scroll */
+.hd.in{position:sticky;top:0;padding-top:14px;padding-bottom:16px}
+.hd.in::before{content:'';position:absolute;z-index:-1;inset:0 0 -14px;background:#d3e4f6 url(a/sky.jpg) top left/1536px auto;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent);pointer-events:none}
+.me{font-family:var(--hand);text-transform:uppercase;text-decoration:none;letter-spacing:.08em;font-size:clamp(20px,2vw,29px);line-height:1;white-space:nowrap;transform:rotate(-.6deg);transition:color .25s}
+.me:hover{color:var(--red)}
+.idea{font-family:var(--hand);text-align:center;text-wrap:balance;max-width:34em;margin:clamp(22px,3.6vh,36px) auto 0;padding:0 var(--pad);font-size:clamp(18px,1.9vw,27px);line-height:1.35;letter-spacing:.03em}
+@media(max-width:700px){
+ .hd.in{grid-template-areas:'l r' 'b b';row-gap:12px;top:-42px;padding-top:12px;padding-bottom:10px}
+ .hd.in .me{grid-area:b;justify-self:center;font-size:21px;padding:3px 0}
+ .hd.in .nav a{padding:4px 0}
+ /* boards open big enough to read; swipe across */
+ .lb.big{display:block;overflow:auto;padding:0;-webkit-overflow-scrolling:touch}
+ .lb.big img{width:1200px;max-width:none;max-height:none;height:auto;border-radius:0;margin:max(0px,calc((100svh - 800px)/2)) 0 0}
+ .lb.big button{position:fixed;width:44px;height:44px;border-radius:50%;background:rgba(30,20,16,.8);top:12px;right:12px}
+}
+@media(max-width:700px){.hd.in+main>.page-title,.hd.in+main>.cs-hero{padding-top:14px}}
+@media(max-width:350px){.hd .nav{gap:9px}.hd .nav a{font-size:12px}}
+
+/* calmer case-study tops: one quiet line, handwriting only for names and headings */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.by{margin-top:clamp(18px,3vh,30px);font-size:clamp(14px,1.2vw,17px);font-weight:500;opacity:.78}
+.idea{font-family:Archivo,system-ui,sans-serif;font-weight:500;letter-spacing:0;font-size:clamp(17px,1.5vw,21px);line-height:1.45;max-width:38em}
+.sheet>.sr+div{padding-top:0}
+.cs-hero{padding-bottom:clamp(20px,4vh,40px)}
+@media(max-width:700px){.hd.in .me{font-size:18px}.hd.in+main>.cs-hero{padding-top:22px;padding-bottom:20px}.idea{max-width:19em;margin-top:20px}.by{margin-top:18px}}
