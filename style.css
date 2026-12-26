@@ -222,3 +222,6 @@ figcaption{font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:up
 .next{position:relative}
 @media(max-width:700px){.hd.in::before{inset:0 0 -22px;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}}
 @media(max-width:700px){.hd.in{row-gap:17px;top:-47px}}
+/* about: no rules between the facts */
+.facts{border-top:0;margin-top:clamp(20px,3vh,32px)}
+.facts div{border-bottom:0;padding:9px 0}
