@@ -225,3 +225,7 @@ figcaption{font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:up
 /* about: no rules between the facts */
 .facts{border-top:0;margin-top:clamp(20px,3vh,32px)}
 .facts div{border-bottom:0;padding:9px 0}
+/* about: one plain voice for the details */
+.facts dt{font-weight:400;font-size:15px;letter-spacing:0;text-transform:none;opacity:.72;padding-top:0}
+.facts dd{font-weight:400}
+@media(min-width:701px){.facts div{align-items:baseline}}
