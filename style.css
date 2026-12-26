@@ -219,3 +219,6 @@ figcaption{font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:up
 .sheet>.sr+div{padding-top:0}
 .cs-hero{padding-bottom:clamp(20px,4vh,40px)}
 @media(max-width:700px){.hd.in .me{font-size:18px}.hd.in+main>.cs-hero{padding-top:22px;padding-bottom:20px}.idea{max-width:19em;margin-top:20px}.by{margin-top:18px}}
+.next{position:relative}
+@media(max-width:700px){.hd.in::before{inset:0 0 -22px;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}}
+@media(max-width:700px){.hd.in{row-gap:17px;top:-47px}}
