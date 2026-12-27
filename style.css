@@ -229,3 +229,6 @@ figcaption{font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:up
 .facts dt{font-weight:400;font-size:15px;letter-spacing:0;text-transform:none;opacity:.72;padding-top:0}
 .facts dd{font-weight:400}
 @media(min-width:701px){.facts div{align-items:baseline}}
+/* desktop: project titles always sit inside the width of the film / board below */
+@media(min-width:701px){.cs-hero h1{font-size:min(7vw,9.3vh,74px);font-size:min(7vw,9.3svh,74px)}}
+@media(max-width:700px){.cs-hero h1{max-width:8em}}
